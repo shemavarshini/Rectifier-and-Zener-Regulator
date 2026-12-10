@@ -17,13 +17,16 @@ Step-down isolated AC supply, 1N4007 diodes, Zener diode (5.1 V), resistors, cap
 ## Circuit Diagrams
 
 ### 1. Half-wave rectifier
-![Half-wave rectifier circuit](circuits/half-wave-rectifier.png)
+<img width="1781" height="812" alt="half-wave-rectifier" src="https://github.com/user-attachments/assets/23f17e0f-b40c-49e7-a746-e3a0205435c4" />
+
 
 ### 2. Full-wave bridge rectifier
-![Full-wave bridge rectifier circuit](circuits/full-wave-bridge.png)
+<img width="1781" height="812" alt="full-wave-bridge" src="https://github.com/user-attachments/assets/492b2baf-6107-42b2-84c3-85448e1043cf" />
+
 
 ### 3. Zener voltage regulator
-![Zener regulator circuit](circuits/zener-regulator.png)
+<img width="1781" height="812" alt="zener-regulator" src="https://github.com/user-attachments/assets/dd33094f-417d-4246-ad3b-405bbd4a80a6" />
+
 
 *For filtered operation, connect the capacitor in parallel with the load resistor.*
 
