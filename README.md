@@ -1,151 +1,86 @@
-# Rectifiers and Zener Diode Voltage Regulator
+# Rectifier and Zener Diode Voltage Regulator
 
-A compact electronics lab project covering half-wave and full-wave rectifiers, capacitor filtering, ripple factor, rectification efficiency, and Zener-diode voltage regulation under variable load.
+## Aim
+To study half-wave and full-wave rectifiers with and without capacitor filters, calculate ripple factor and rectification efficiency, and test a Zener-diode voltage regulator for variable load.
 
-## 1. Aim
+## Apparatus Required
+Step-down isolated AC supply, 1N4007 diodes, Zener diode (5.1 V), resistors, capacitor, breadboard, connecting wires and multimeter/CRO.
 
-1. Study half-wave and full-wave rectifier circuits.
-2. Observe the output with and without a capacitor filter.
-3. Calculate ripple factor and rectification efficiency.
-4. Implement a Zener-diode voltage regulator and observe its output for different load conditions.
+## Procedure / Algorithm
+1. Assemble the half-wave rectifier and note the output voltage without a filter.
+2. Connect a capacitor across the load and record the filtered output.
+3. Repeat the observations using a full-wave bridge rectifier.
+4. Calculate ripple factor and rectification efficiency.
+5. Assemble the Zener regulator. Change the load resistance and record output voltage.
+6. Ensure diode current and power ratings are not exceeded.
 
-## 2. Components
+## Circuit Diagrams
 
-- Step-down AC transformer or isolated low-voltage AC source
-- Rectifier diode(s), such as 1N4007
-- Zener diode (choose a rated voltage suitable for the test)
-- Load resistors
-- Filter capacitor
-- Series current-limiting resistor
-- Breadboard, connecting wires and multimeter
-- Oscilloscope (recommended)
+### 1. Half-wave rectifier
+![Half-wave rectifier circuit](circuits/half-wave-rectifier.png)
 
-> Safety: Use an isolated, low-voltage AC source. Do not connect a breadboard circuit directly to mains. Check diode polarity, capacitor polarity, resistor power ratings and Zener current limits before powering the circuit.
+### 2. Full-wave bridge rectifier
+![Full-wave bridge rectifier circuit](circuits/full-wave-bridge.png)
 
-## 3. Circuit diagrams
+### 3. Zener voltage regulator
+![Zener regulator circuit](circuits/zener-regulator.png)
 
-- [Half-wave rectifier](circuits/half-wave-rectifier.svg)
-- [Full-wave bridge rectifier](circuits/full-wave-bridge.svg)
-- [Zener voltage regulator](circuits/zener-regulator.svg)
+*For filtered operation, connect the capacitor in parallel with the load resistor.*
 
-The capacitor filter is connected in parallel with the load resistor at the rectifier output.
+## Tabulation
 
-## 4. Working principle
+### Rectifier readings (illustrative sample data)
 
-### Half-wave rectifier
-A single diode conducts during one half-cycle of the AC input and blocks the other half-cycle. The output is pulsating DC. A capacitor connected across the load charges near the output peak and discharges through the load between peaks, reducing ripple.
+| Rectifier | Filter | Vdc (V) | Ripple AC rms (V) | Ripple factor |
+|---|---|---:|---:|---:|
+| Half-wave | No | 3.18 | 3.85 | 1.21 |
+| Half-wave | Yes | 8.00 | 0.80 | 0.10 |
+| Full-wave | No | 6.36 | 3.07 | 0.48 |
+| Full-wave | Yes | 8.80 | 0.40 | 0.045 |
 
-### Full-wave bridge rectifier
-Four diodes form a bridge. Two diodes conduct during each half-cycle, so both input half-cycles produce load current in the same direction. The ripple frequency is twice the AC supply frequency. A capacitor across the load reduces the remaining ripple.
+### Zener regulator readings (illustrative sample data)
 
-### Zener voltage regulator
-The Zener diode is connected in reverse bias across the load, with a series resistor between the supply and the load/Zener branch. When the Zener operates in its breakdown region, it maintains an approximately constant output voltage while the input and load vary within the permitted current range.
+| Vin (V) | RL (Ω) | Vout (V) |
+|---:|---:|---:|
+| 12 | 1000 | 5.10 |
+| 12 | 680 | 5.08 |
+| 12 | 470 | 5.05 |
 
-## 5. Important formulae
+## Manual Calculation
 
-Let `V_m` be the peak secondary voltage, `f` the AC frequency, `R_L` the load resistance and `C` the filter capacitance.
+**1. Ripple factor**
 
-### Ripple factor
+Formula: `r = Vac(rms) / Vdc`
 
-Ripple factor:
+- Half-wave (without filter): `r = 3.85 / 3.18 = 1.21`
+- Full-wave (without filter): `r = 3.07 / 6.36 = 0.48`
+- Half-wave (with filter): `r = 0.80 / 8.00 = 0.10`
+- Full-wave (with filter): `r = 0.40 / 8.80 = 0.045`
 
-`r = V_ac(rms) / V_dc`
+**2. Rectification efficiency**
 
-For ideal rectifiers without a filter:
+Formula: `η = (Pdc / Pac) × 100`
 
-- Half-wave: `r = 1.21`
-- Full-wave: `r = 0.482`
+For ideal unfiltered rectifiers:
+- Half-wave: `η ≈ 40.6%`
+- Full-wave: `η ≈ 81.2%`
 
-Approximate ripple factor with a capacitor-input filter:
+**3. Zener regulator sample calculation**
 
-- Half-wave: `r ≈ 1 / (2√3 f R_L C)`
-- Full-wave: `r ≈ 1 / (4√3 f R_L C)`
+Take `Vin = 12 V`, `VZ = 5.1 V`, `RS = 330 Ω`, `RL = 1000 Ω`.
 
-Use consistent SI units (Hz, ohms, farads). These capacitor-filter expressions are approximations for relatively small ripple.
+`IL = Vout / RL = 5.1 / 1000 = 5.1 mA`
 
-### Rectification efficiency
+`IS = (Vin − VZ) / RS = (12 − 5.1) / 330 = 20.9 mA`
 
-`η = (P_dc / P_ac) × 100%`
+`IZ = IS − IL = 20.9 − 5.1 = 15.8 mA`
 
-For a resistive load:
+`PZ = VZ × IZ = 5.1 × 0.0158 = 0.081 W`
 
-`P_dc = V_dc² / R_L`
+The sample Zener power is approximately `0.081 W`. Confirm that the selected diode's rated power and current limits are suitable.
 
-For the ideal unfiltered cases, the maximum theoretical efficiencies are approximately:
+## Result
+Half-wave and full-wave rectifier operation was studied with and without a capacitor filter. The sample calculations show that filtering reduces ripple and that the full-wave rectifier has better unfiltered performance. The Zener regulator maintained an approximately constant output for the sample load changes.
 
-- Half-wave: `40.6%`
-- Full-wave: `81.2%`
-
-Practical values are lower because of diode drops, transformer resistance and other circuit losses. State clearly how `P_ac` is measured or calculated in your experiment.
-
-### Zener regulator
-
-`I_L = V_out / R_L`
-
-`I_S = (V_in - V_Z) / R_S`
-
-`I_Z = I_S - I_L`
-
-For regulation, the Zener current must remain within the diode's specified operating range:
-
-`I_Z(min) ≤ I_Z ≤ I_Z(max)`
-
-The series resistor must limit current safely at the highest input voltage and lightest load. Check the Zener power:
-
-`P_Z = V_Z × I_Z`
-
-Do not exceed the diode's rated power.
-
-## 6. Observation tables
-
-### Rectifier readings
-
-| Circuit | Filter | Input frequency (Hz) | Vdc (V) | Vac,rms (V) | Ripple factor | Efficiency (%) |
-|---|---|---:|---:|---:|---:|---:|
-| Half-wave | No | | | | | |
-| Half-wave | Yes | | | | | |
-| Full-wave bridge | No | | | | | |
-| Full-wave bridge | Yes | | | | | |
-
-Calculate ripple factor using `r = Vac,rms / Vdc`. Use the same measurement method and instrument settings for all readings.
-
-### Zener regulator readings
-
-| Vin (V) | Zener voltage (V) | Load resistance RL (Ω) | Vout (V) | Load current IL (mA) | Zener current IZ (mA) |
-|---:|---:|---:|---:|---:|---:|
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-
-Change the load resistance in steps and record whether the output remains approximately constant. Keep the Zener current and power within datasheet limits.
-
-## 7. Expected observations
-
-- A half-wave rectifier produces one output pulse per input cycle.
-- A full-wave bridge produces two output pulses per input cycle.
-- Adding a suitable capacitor filter reduces output ripple.
-- The ideal full-wave rectifier has lower ripple and higher theoretical rectification efficiency than the ideal half-wave rectifier.
-- A properly designed Zener regulator maintains an approximately constant output over a limited range of input voltage and load current.
-
-## 8. Result
-
-The half-wave and full-wave rectifier circuits were studied with and without capacitor filters. Ripple factor and rectification efficiency can be calculated from the measured values. The Zener-diode regulator was tested under variable-load conditions to observe its voltage-regulation behaviour.
-
-## 9. Suggested repository structure
-
-```text
-rectifier-zener-lab/
-├── README.md
-├── circuits/
-│   ├── half-wave-rectifier.svg
-│   ├── full-wave-bridge.svg
-│   └── zener-regulator.svg
-└── data/
-    └── observation-template.csv
-```
-
-## 10. References
-
-- Your course/laboratory manual for the prescribed circuit values and procedure.
-- Datasheets for the actual rectifier and Zener diodes used.
+---
+**Note:** All tabulated readings are illustrative sample data for demonstrating calculations. Replace them with actual laboratory readings before submitting the record. Use an isolated low-voltage AC source; never connect these circuits directly to mains.
